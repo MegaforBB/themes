@@ -21,6 +21,14 @@
 
 Temalar eksik görünümler için çekirdekteki `default` temaya düşer.
 
+## Lisans
+
+Ücretsizdir ([MegaforBB License 1.0](LICENSE)). Koşullar kısaca:
+
+- Sitenizin alt bilgisinde **MegaforBB** ve **Megabre** ibareleri bağlantılarıyla görünür kalmalıdır.
+- Yazılımın kendisi satılamaz; kurulum, barındırma ve özelleştirme hizmeti satılabilir.
+- Kopyalarda lisans ve telif bildirimi korunur.
+
 ## Katkı
 
 Önce bir [issue](https://github.com/MegaforBB/themes/issues) açın, ardından ona bağlı bir pull request gönderin.
