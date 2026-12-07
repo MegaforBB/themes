@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+{% set require_email_verification = require_email_verification ?? false %}
+{% set require_approval = require_approval ?? false %}
+
+<div class="min-h-[60vh] flex items-center justify-center">
+  <div class="w-full max-w-lg bg-white ring-1 ring-gray-200 shadow-sm rounded-lg p-6">
+    <div class="text-center">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-100 text-amber-600 mb-4">
+        <i class="fa-solid fa-envelope-circle-check text-2xl"></i>
+      </div>
+      <h1 class="text-xl font-semibold text-[#105289] mb-2">{{ lang('auth.pending_heading') }}</h1>
+      <p class="text-gray-600 text-sm mb-4">
+        {% if require_email_verification and require_approval %}
+          {{ lang('auth.pending_email_and_approval') }}
+        {% elseif require_email_verification %}
+          {{ lang('auth.pending_email_only') }}
+        {% elseif require_approval %}
+          {{ lang('auth.pending_approval_only') }}
+        {% else %}
+          {{ lang('auth.pending_soon') }}
+        {% endif %}
+      </p>
+      <p class="text-gray-500 text-xs mb-4">
+        {{ lang('auth.pending_spam_hint') }}
+      </p>
+      <a href="{{ core_url('login') }}" class="inline-block text-white bg-[#105289] hover:bg-[#234a73] rounded-md px-4 py-2 text-sm">{{ lang('auth.pending_go_login') }}</a>
+      <div class="mt-4"><a href="{{ core_url('') }}" class="text-sm text-gray-500 hover:underline">{{ lang('common.home') }}</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

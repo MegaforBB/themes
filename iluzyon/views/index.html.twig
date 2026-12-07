@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block content %}
+{% include 'partials/son_olaylar.html.twig' %}
+
+<div class="mfbb-forum-index f14-index">
+{% set ads = ads ?? [] %}
+{% for ci, cat in categories|default([]) %}
+{% if ci > 0 and ads.category_between is defined and ads.category_between is not empty %}
+<div class="ads-slot ads-category-between my-4">
+  {% for html in ads.category_between %}<div class="ad-item my-2 text-center text-sm text-gray-500 overflow-hidden">{{ core_sanitize_html(html)|raw }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<section class="f14-cat">
+    <h2 class="f14-cat__head">
+        {% if cat.icon is not empty %}<i class="{{ (cat.icon|length > 0 and ' ' in cat.icon) ? core_e(cat.icon) : 'fa-solid fa-' ~ core_e(cat.icon) }}" aria-hidden="true"></i> {% else %}<i class="fa-solid fa-terminal" aria-hidden="true"></i> {% endif %}{{ core_e(cat.name ?? '') }}
+    </h2>
+    <div class="f14-cat__cols" aria-hidden="true">
+        <span class="f14-c-forum">{{ core__('common.forum') }}</span>
+        <span class="f14-c-num">{{ core__('stats.topics') }}</span>
+        <span class="f14-c-num">{{ core__('stats.posts') }}</span>
+        <span class="f14-c-last">{{ core__('portal.col_last_action') }}</span>
+    </div>
+
+    {% for f in cat.forums ?? [] %}
+    {% set forumUrl = core_url('forum/' ~ (f.slug ?? f.id)|e('url')) %}
+    {% set _ilzIcons = ["terminal","bug","user-secret","shield-halved","lock","skull-crossbones","network-wired","code","key","microchip"] %}
+    {% set lastT = (f.latest_topics is defined and f.latest_topics is not empty) ? (f.latest_topics|first) : null %}
+    {% set lastAt = f.last_post_at ?? (lastT ? (lastT.last_post_at ?? lastT.created_at) : null) %}
+    <div class="f14-forum">
+        <div class="f14-forum__main">
+            <div class="f14-forum__icon">
+                {% if f.image_url is not empty %}
+                    <img src="{{ core_e(f.image_url) }}" alt="">
+                {% elseif f.icon is not empty %}<i class="{{ (f.icon|length > 0 and ' ' in f.icon) ? core_e(f.icon) : 'fa-solid fa-' ~ core_e(f.icon) }}" aria-hidden="true"></i>
+                {% else %}<i class="fa-solid fa-{{ _ilzIcons[(f.id ?? loop.index) % 10] }}" aria-hidden="true"></i>{% endif %}
+            </div>
+            <div class="f14-forum__info">
+                <a href="{{ forumUrl }}" class="f14-forum__title">{{ core_e(f.name ?? '') }}</a>
+                {% if f.description is not empty %}<p class="f14-forum__desc">{{ core_e(f.description) }}</p>{% endif %}
+                {% if f.subforums is defined and f.subforums is not empty %}
+                <p class="f14-forum__subs"><strong>{{ core__('forum.subforums')|default('Alt forumlar') }}:</strong>
+                    {% for sub in f.subforums %}<a href="{{ sub.parent_slug is defined and sub.parent_slug is not empty ? core_url('forum/' ~ (sub.parent_slug|e('url')) ~ '/' ~ (sub.slug|e('url'))) : core_url('forum/' ~ (sub.slug|e('url'))) }}" title="{{ core__('thread.topics_count', {count: (sub.topic_count ?? 0)|number_format(0)})|e('html_attr') }}">{{ core_e(sub.name) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+                </p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="f14-forum__num"><b>{{ (f.topic_count ?? 0)|number_format(0) }}</b><span class="f14-forum__numlabel">{{ core__('stats.topics') }}</span></div>
+        <div class="f14-forum__num"><b>{{ (f.post_count ?? 0)|number_format(0) }}</b><span class="f14-forum__numlabel">{{ core__('stats.posts') }}</span></div>
+        <div class="f14-forum__last">
+            {% if lastT %}
+                <a href="{{ topic_url(lastT) }}" class="f14-forum__lasttitle" title="{{ core_e(lastT.title) }}">{% if (lastT.is_private ?? 0) == 1 %}<i class="fa-solid fa-lock" title="{{ core__('topic.private_topic')|e('html_attr') }}" aria-hidden="true"></i><span class="sr-only">{{ core__('topic.private_topic') }}</span> {% endif %}{{ core_e(lastT.title) }}</a>
+                <span class="f14-forum__lastmeta">{{ core_e(lastT.username ?? '') }}{% if lastAt %}, {{ lastAt|date('d.m.Y H:i') }}{% endif %}</span>
+            {% else %}
+                <span class="f14-forum__lastmeta">{{ core__('thread.forum_no_topics') }}</span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endfor %}
+
+{% if ads.footer_above_home is defined and ads.footer_above_home is not empty %}
+<div class="ads-slot ads-footer-above mt-6 mb-4">
+  {% for html in ads.footer_above_home %}<div class="ad-item my-2 text-center text-sm text-gray-500 overflow-hidden">{{ core_sanitize_html(html)|raw }}</div>{% endfor %}
+</div>
+{% endif %}
+</div>
+{% endblock %}
