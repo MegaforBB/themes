@@ -88,7 +88,7 @@
       {% endif %}
     </div>
     <div class="f14-footer__bar">
-      <span class="mfb-copy">{{ core__('footer.copyright', { year: 'now'|date('Y'), name: siteName }) }}{% if siteName|lower != lang('common.site_name')|lower %} · {{ core__('footer.powered_by_prefix') }} <a href="https://www.megaforbb.org" target="_blank" rel="noopener">{{ lang('common.site_name') }}</a>{% endif %}</span>
+      <span class="mfb-copy">{{ core__('footer.copyright', { year: 'now'|date('Y'), name: siteName }) }} · {% include 'partials/credit.html.twig' %}</span>
       <span class="f14-footer__nav mfb-bar-right">
         <span class="mfb-lang">
           <span>{{ core__('footer.language') }}:</span>
