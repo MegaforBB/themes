@@ -1,0 +1,208 @@
+{
+    "name": "Forum 2014",
+    "version": "1.0.0",
+    "author": "MegaforBB",
+    "description": "2012-2018 dönemi klasik yazılım forumu görünümü: mavi başlık çubuğu, sekmeli menü, düz düğüm listeleri, sol kullanıcı bilgili mesajlar.",
+    "properties": [
+        {
+            "var": "--f14-page-bg",
+            "type": "color",
+            "default": "#e5eeee",
+            "group": "colors",
+            "label": {
+                "tr": "Sayfa arka planı",
+                "en": "Page background"
+            }
+        },
+        {
+            "var": "--f14-surface",
+            "type": "color",
+            "default": "#ffffff",
+            "group": "colors",
+            "label": {
+                "tr": "Kutu/içerik zemini",
+                "en": "Surface"
+            }
+        },
+        {
+            "var": "--f14-border",
+            "type": "color",
+            "default": "#cfdcdc",
+            "group": "colors",
+            "label": {
+                "tr": "Kenarlık",
+                "en": "Border"
+            }
+        },
+        {
+            "var": "--f14-border-strong",
+            "type": "color",
+            "default": "#a6bfc1",
+            "group": "colors",
+            "label": {
+                "tr": "Belirgin kenarlık",
+                "en": "Strong border"
+            }
+        },
+        {
+            "var": "--f14-text",
+            "type": "color",
+            "default": "#2f3a47",
+            "group": "colors",
+            "label": {
+                "tr": "Metin",
+                "en": "Text"
+            }
+        },
+        {
+            "var": "--f14-muted",
+            "type": "color",
+            "default": "#6c7a8c",
+            "group": "colors",
+            "label": {
+                "tr": "Soluk metin",
+                "en": "Muted text"
+            }
+        },
+        {
+            "var": "--f14-link",
+            "type": "color",
+            "default": "#17636b",
+            "group": "colors",
+            "label": {
+                "tr": "Bağlantı",
+                "en": "Link"
+            }
+        },
+        {
+            "var": "--f14-link-hover",
+            "type": "color",
+            "default": "#d9480f",
+            "group": "colors",
+            "label": {
+                "tr": "Bağlantı (üzerine gelince)",
+                "en": "Link hover"
+            }
+        },
+        {
+            "var": "--f14-sub-bg",
+            "type": "color",
+            "default": "#edf5f5",
+            "group": "colors",
+            "label": {
+                "tr": "Alt/ikincil zemin",
+                "en": "Secondary background"
+            }
+        },
+        {
+            "var": "--f14-row-alt",
+            "type": "color",
+            "default": "#f6fafa",
+            "group": "colors",
+            "label": {
+                "tr": "Alternatif satır",
+                "en": "Alternate row"
+            }
+        },
+        {
+            "var": "--f14-unread",
+            "type": "color",
+            "default": "#e3f3f3",
+            "group": "colors",
+            "label": {
+                "tr": "Okunmamış satır",
+                "en": "Unread row"
+            }
+        },
+        {
+            "var": "--f14-head-1",
+            "type": "color",
+            "default": "#4aa3ad",
+            "group": "header",
+            "label": {
+                "tr": "Başlık/menü degrade: üst",
+                "en": "Header gradient: top"
+            }
+        },
+        {
+            "var": "--f14-head-2",
+            "type": "color",
+            "default": "#2a808a",
+            "group": "header",
+            "label": {
+                "tr": "Başlık/menü degrade: orta",
+                "en": "Header gradient: middle"
+            }
+        },
+        {
+            "var": "--f14-head-3",
+            "type": "color",
+            "default": "#1f6f78",
+            "group": "header",
+            "label": {
+                "tr": "Başlık/menü degrade: alt",
+                "en": "Header gradient: bottom"
+            }
+        },
+        {
+            "var": "--f14-primary",
+            "type": "color",
+            "default": "#1f6f78",
+            "group": "header",
+            "label": {
+                "tr": "Ana renk",
+                "en": "Primary"
+            }
+        },
+        {
+            "var": "--f14-primary-dark",
+            "type": "color",
+            "default": "#17545b",
+            "group": "header",
+            "label": {
+                "tr": "Ana renk (koyu)",
+                "en": "Primary (dark)"
+            }
+        },
+        {
+            "var": "--f14-cat-bg",
+            "type": "color",
+            "default": "#2a808a",
+            "group": "header",
+            "label": {
+                "tr": "Kategori simge/başlık rengi",
+                "en": "Category accent"
+            }
+        },
+        {
+            "var": "--f14-cat-text",
+            "type": "color",
+            "default": "#ffffff",
+            "group": "header",
+            "label": {
+                "tr": "Kategori başlık metni",
+                "en": "Category title text"
+            }
+        },
+        {
+            "var": "--f14-radius",
+            "type": "px",
+            "default": "3px",
+            "group": "shape",
+            "label": {
+                "tr": "Köşe yuvarlaklığı",
+                "en": "Corner radius"
+            }
+        },
+        {
+            "var": "--f14-font",
+            "type": "text",
+            "default": "Tahoma,Verdana,Arial,sans-serif",
+            "group": "shape",
+            "label": {
+                "tr": "Yazı tipi",
+                "en": "Font family"
+            }
+        }
+    ]
+}

@@ -1,0 +1,104 @@
+{% set stats = stats ?? { total_topics: 0, total_posts: 0, total_members: 0, last_member_username: null } %}
+{% set siteName = site_name ?? core_config('app.name', 'MegaforBB') %}
+{% set logoUrl = forum_logo_url ?? '' %}
+{% set currentUser = user ?? null %}
+{% set showSiteName = show_site_title_next_to_logo ?? true %}
+{% set onlineStats = onlineStats ?? { members_count: 0, guests_count: 0, bots_count: 0, total_online: 0 } %}
+  <footer class="f14-footer mt-auto w-full shrink-0">
+    {# İstatistik şeridi (MegaforBB.org): çevrimiçi sayısı + çevrimiçi üyeler düğmesi, konu / mesaj / üye sayıları, son kayıt olan üye #}
+    <div class="mfb-statbar" role="group" aria-label="{{ core__('footer.statistics')|e('html_attr') }}">
+      <div class="mfb-statbar__main">
+        <div class="mfb-stat mfb-stat--online">
+          <span class="mfb-stat__ico mfb-stat__ico--ok" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span>
+          <span class="mfb-stat__txt">
+            <span class="mfb-stat__lbl">{{ core__('footer.statbar_now') }}</span>
+            <b class="mfb-stat__val">{{ (onlineStats.total_online ?? 0)|number_format(0, ',', '.') }} {{ core__('footer.statbar_active') }}
+              <i class="fa-regular fa-circle-question mfb-stat__info" tabindex="0" role="img" title="{{ (core__('footer.online_members') ~ ': ' ~ (onlineStats.members_count ?? 0) ~ ' · ' ~ core__('footer.online_guests') ~ ': ' ~ (onlineStats.guests_count ?? 0) ~ ' · ' ~ core__('footer.online_bots') ~ ': ' ~ (onlineStats.bots_count ?? 0))|e('html_attr') }}" aria-label="{{ (core__('footer.online_members') ~ ': ' ~ (onlineStats.members_count ?? 0) ~ ', ' ~ core__('footer.online_guests') ~ ': ' ~ (onlineStats.guests_count ?? 0) ~ ', ' ~ core__('footer.online_bots') ~ ': ' ~ (onlineStats.bots_count ?? 0))|e('html_attr') }}"></i>
+            </b>
+          </span>
+          <a class="mfb-stat__btn" href="{{ core_url('online') }}"><i class="fa-solid fa-list" aria-hidden="true"></i> {{ core__('footer.statbar_online_members') }}</a>
+        </div>
+        <div class="mfb-stat">
+          <span class="mfb-stat__ico" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+          <span class="mfb-stat__txt"><span class="mfb-stat__lbl">{{ core__('footer.statbar_topics') }}</span><b class="mfb-stat__val">{{ (stats.total_topics ?? 0)|number_format(0, ',', '.') }}</b></span>
+        </div>
+        <div class="mfb-stat">
+          <span class="mfb-stat__ico" aria-hidden="true"><i class="fa-regular fa-comments"></i></span>
+          <span class="mfb-stat__txt"><span class="mfb-stat__lbl">{{ core__('footer.statbar_posts') }}</span><b class="mfb-stat__val">{{ (stats.total_posts ?? 0)|number_format(0, ',', '.') }}</b></span>
+        </div>
+        <div class="mfb-stat">
+          <span class="mfb-stat__ico" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
+          <span class="mfb-stat__txt"><span class="mfb-stat__lbl">{{ core__('footer.statbar_members') }}</span><b class="mfb-stat__val">{{ (stats.total_members ?? 0)|number_format(0, ',', '.') }}</b></span>
+        </div>
+      </div>
+      {% if stats.last_member_username is defined and stats.last_member_username is not empty %}
+      <div class="mfb-statbar__last">
+        <div class="mfb-stat">
+          <span class="mfb-stat__ico" aria-hidden="true"><i class="fa-solid fa-user-plus"></i></span>
+          <span class="mfb-stat__txt"><span class="mfb-stat__lbl">{{ core__('footer.statbar_last_member') }}</span><b class="mfb-stat__val"><a href="{{ core_url('member/' ~ stats.last_member_username|e('url')) }}">{{ core_e(stats.last_member_username) }}</a></b></span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    <div class="f14-fgrid">
+      {# Hakkında #}
+      <section class="f14-fbox" aria-label="{{ core_e(siteName) }}">
+        <h2 class="f14-fbox__head"><i class="fa-solid fa-circle-info"></i> {{ core_e(siteName) }}</h2>
+        <div class="f14-fbox__body">
+          {% if logoUrl is not empty %}<img class="f14-fbox__logo" src="{{ core_e(logoUrl) }}" alt="">{% endif %}
+          <p>{{ (site_description is defined and site_description is not empty) ? core_e(site_description) : core__('footer.default_description') }}</p>
+          {% if social_show_footer and (social_facebook or social_twitter or social_instagram or social_youtube or social_linkedin) %}
+          <div class="f14-footer__social">
+            {% if social_facebook %}<a href="{{ core_e(social_facebook) }}" target="_blank" rel="noopener" title="{{ lang('front.common.social_facebook')|e('html_attr') }}" aria-label="{{ lang('front.common.social_facebook')|e('html_attr') }}"><i class="fa-brands fa-facebook-f"></i></a>{% endif %}
+            {% if social_twitter %}<a href="{{ core_e(social_twitter) }}" target="_blank" rel="noopener" title="{{ lang('front.common.social_twitter')|e('html_attr') }}" aria-label="{{ lang('front.common.social_twitter')|e('html_attr') }}"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+            {% if social_instagram %}<a href="{{ core_e(social_instagram) }}" target="_blank" rel="noopener" title="{{ lang('front.common.social_instagram')|e('html_attr') }}" aria-label="{{ lang('front.common.social_instagram')|e('html_attr') }}"><i class="fa-brands fa-instagram"></i></a>{% endif %}
+            {% if social_youtube %}<a href="{{ core_e(social_youtube) }}" target="_blank" rel="noopener" title="{{ lang('front.common.social_youtube')|e('html_attr') }}" aria-label="{{ lang('front.common.social_youtube')|e('html_attr') }}"><i class="fa-brands fa-youtube"></i></a>{% endif %}
+            {% if social_linkedin %}<a href="{{ core_e(social_linkedin) }}" target="_blank" rel="noopener" title="{{ lang('front.common.social_linkedin')|e('html_attr') }}" aria-label="{{ lang('front.common.social_linkedin')|e('html_attr') }}"><i class="fa-brands fa-linkedin-in"></i></a>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </section>
+
+      {# Hızlı bağlantılar #}
+      <section class="f14-fbox">
+        <h2 class="f14-fbox__head"><i class="fa-solid fa-link"></i> {{ core__('footer.quick_links') }}</h2>
+        <ul class="f14-fbox__list">
+          {% for item in (footer_quick_links_items ?? []) %}
+          {% if item.url != 'profile/edit' or currentUser %}
+          <li><a href="{{ core_e(item.href ?? '#') }}">{% if item.icon is not empty %}<i class="{{ core_e(item.icon) }}"></i> {% endif %}{{ core_e(item.label ?? '') }}</a></li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </section>
+
+      {# Alt bilgi bağlantıları (Kurallar, Gizlilik, Site haritası…): Hızlı bağlantılarla aynı görünümde yan yana ikinci kolon #}
+      {% if (footer_menu_items ?? []) is not empty %}
+      <section class="f14-fbox">
+        <h2 class="f14-fbox__head"><i class="fa-solid fa-circle-info"></i> {{ core__('footer.statbar_info') }}</h2>
+        <ul class="f14-fbox__list">
+          {% for item in (footer_menu_items ?? []) %}
+          {% if (item.href ?? '') == '#' %}
+          <li><button type="button" data-action="scroll-top" class="mfb-linkbtn"><i class="fa-solid fa-arrow-up"></i> {{ core_e(item.label ?? '') }}</button></li>
+          {% else %}
+          <li><a href="{{ core_e(item.href ?? '#') }}">{% if item.icon is not empty %}<i class="{{ core_e(item.icon) }}"></i> {% endif %}{{ core_e(item.label ?? '') }}</a></li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </div>
+    <div class="f14-footer__bar">
+      <span class="mfb-copy">{{ core__('footer.copyright', { year: 'now'|date('Y'), name: siteName }) }}{% if siteName|lower != lang('common.site_name')|lower %} · {{ core__('footer.powered_by_prefix') }} <a href="https://www.megaforbb.org" target="_blank" rel="noopener">{{ lang('common.site_name') }}</a>{% endif %}</span>
+      <span class="f14-footer__nav mfb-bar-right">
+        <span class="mfb-lang">
+          <span>{{ core__('footer.language') }}:</span>
+          <a href="{{ core_url('set-locale') }}?locale=tr"{{ (locale ?? '') == 'tr' ? ' class="f14-cur"' : '' }}>{{ core__('common.lang_tr') }}</a> |
+          <a href="{{ core_url('set-locale') }}?locale=en"{{ (locale ?? '') == 'en' ? ' class="f14-cur"' : '' }}>{{ core__('common.lang_en') }}</a>
+        </span>
+        <span class="mfb-tr" title="{{ core__('footer.made_in_turkey_description')|e('html_attr') }}">
+          <img src="{{ core_url('img/turkey.png') }}" alt="{{ core__('footer.made_in_turkey_alt')|e('html_attr') }}" loading="lazy" width="30" height="10">
+          <span>{{ core__('footer.made_in_turkey_badge') }}</span>
+        </span>
+      </span>
+    </div>
+  </footer>

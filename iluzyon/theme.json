@@ -1,0 +1,238 @@
+{
+    "name": "İlüzyon",
+    "version": "1.0.0",
+    "author": "MegaforBB",
+    "description": "2018-22 dönemi Invision tarzı koyu forum teması: hack ve güvenlik toplulukları için neon yeşil/camgöbeği vurgular, terminal esintili başlıklar, simgeli kategori kartları. Forum 2014 özelliklerinin tamamını içerir.",
+    "properties": [
+        {
+            "var": "--f14-page-bg",
+            "type": "color",
+            "default": "#0a0e13",
+            "group": "colors",
+            "label": {
+                "tr": "Sayfa arka planı",
+                "en": "Page background"
+            }
+        },
+        {
+            "var": "--f14-surface",
+            "type": "color",
+            "default": "#10161e",
+            "group": "colors",
+            "label": {
+                "tr": "Kutu/içerik zemini",
+                "en": "Surface"
+            }
+        },
+        {
+            "var": "--f14-border",
+            "type": "color",
+            "default": "#1c2733",
+            "group": "colors",
+            "label": {
+                "tr": "Kenarlık",
+                "en": "Border"
+            }
+        },
+        {
+            "var": "--f14-border-strong",
+            "type": "color",
+            "default": "#2a3a4c",
+            "group": "colors",
+            "label": {
+                "tr": "Belirgin kenarlık",
+                "en": "Strong border"
+            }
+        },
+        {
+            "var": "--f14-text",
+            "type": "color",
+            "default": "#cdd7e3",
+            "group": "colors",
+            "label": {
+                "tr": "Metin",
+                "en": "Text"
+            }
+        },
+        {
+            "var": "--f14-muted",
+            "type": "color",
+            "default": "#7f8fa4",
+            "group": "colors",
+            "label": {
+                "tr": "Soluk metin",
+                "en": "Muted text"
+            }
+        },
+        {
+            "var": "--f14-link",
+            "type": "color",
+            "default": "#3be8a6",
+            "group": "colors",
+            "label": {
+                "tr": "Bağlantı",
+                "en": "Link"
+            }
+        },
+        {
+            "var": "--f14-link-hover",
+            "type": "color",
+            "default": "#6ff3ff",
+            "group": "colors",
+            "label": {
+                "tr": "Bağlantı (üzerine gelince)",
+                "en": "Link hover"
+            }
+        },
+        {
+            "var": "--f14-sub-bg",
+            "type": "color",
+            "default": "#0c1219",
+            "group": "colors",
+            "label": {
+                "tr": "Alt/ikincil zemin",
+                "en": "Secondary background"
+            }
+        },
+        {
+            "var": "--f14-row-alt",
+            "type": "color",
+            "default": "#121a23",
+            "group": "colors",
+            "label": {
+                "tr": "Alternatif satır",
+                "en": "Alternate row"
+            }
+        },
+        {
+            "var": "--f14-unread",
+            "type": "color",
+            "default": "#0f2a24",
+            "group": "colors",
+            "label": {
+                "tr": "Okunmamış satır",
+                "en": "Unread row"
+            }
+        },
+        {
+            "var": "--f14-head-1",
+            "type": "color",
+            "default": "#1d2a38",
+            "group": "header",
+            "label": {
+                "tr": "Başlık/menü degrade: üst",
+                "en": "Header gradient: top"
+            }
+        },
+        {
+            "var": "--f14-head-2",
+            "type": "color",
+            "default": "#131d28",
+            "group": "header",
+            "label": {
+                "tr": "Başlık/menü degrade: orta",
+                "en": "Header gradient: middle"
+            }
+        },
+        {
+            "var": "--f14-head-3",
+            "type": "color",
+            "default": "#0e151d",
+            "group": "header",
+            "label": {
+                "tr": "Başlık/menü degrade: alt",
+                "en": "Header gradient: bottom"
+            }
+        },
+        {
+            "var": "--f14-primary",
+            "type": "color",
+            "default": "#0fa36b",
+            "group": "header",
+            "label": {
+                "tr": "Ana renk",
+                "en": "Primary"
+            }
+        },
+        {
+            "var": "--f14-primary-dark",
+            "type": "color",
+            "default": "#0a7a50",
+            "group": "header",
+            "label": {
+                "tr": "Ana renk (koyu)",
+                "en": "Primary (dark)"
+            }
+        },
+        {
+            "var": "--f14-cat-bg",
+            "type": "color",
+            "default": "#00d98b",
+            "group": "header",
+            "label": {
+                "tr": "Kategori simge/başlık rengi",
+                "en": "Category accent"
+            }
+        },
+        {
+            "var": "--f14-cat-text",
+            "type": "color",
+            "default": "#ffffff",
+            "group": "header",
+            "label": {
+                "tr": "Kategori başlık metni",
+                "en": "Category title text"
+            }
+        },
+        {
+            "var": "--f14-radius",
+            "type": "px",
+            "default": "6px",
+            "group": "shape",
+            "label": {
+                "tr": "Köşe yuvarlaklığı",
+                "en": "Corner radius"
+            }
+        },
+        {
+            "var": "--f14-font",
+            "type": "text",
+            "default": "\"Segoe UI\",system-ui,-apple-system,Roboto,Arial,sans-serif",
+            "group": "shape",
+            "label": {
+                "tr": "Yazı tipi",
+                "en": "Font family"
+            }
+        },
+        {
+            "var": "--ilz-accent",
+            "type": "color",
+            "default": "#00e0ff",
+            "group": "colors",
+            "label": {
+                "tr": "Vurgu rengi (camgöbeği)",
+                "en": "Accent (cyan)"
+            }
+        },
+        {
+            "var": "--ilz-glow",
+            "type": "color",
+            "default": "#00ffa3",
+            "group": "colors",
+            "label": {
+                "tr": "Neon parıltı rengi",
+                "en": "Neon glow"
+            }
+        },
+        {
+            "var": "--ilz-mono",
+            "type": "text",
+            "default": "ui-monospace,\"Cascadia Code\",\"JetBrains Mono\",Consolas,monospace",
+            "group": "shape",
+            "label": {
+                "tr": "Başlık yazı tipi (mono)",
+                "en": "Heading font (mono)"
+            }
+        }
+    ]
+}

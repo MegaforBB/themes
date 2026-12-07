@@ -1,0 +1,38 @@
+{# forum2014: mobil konu satırı #}
+{% set is_sticky = topic_row_theme|default('default') == 'sticky' %}
+{% set author = t.user %}
+{% set authorName = author ? author.username : '?' %}
+{% set lastUser = t.lastPostUser ?? author %}
+{% set lastName = (lastUser and lastUser.username is not empty) ? lastUser.username : authorName %}
+{% set goto_last = (t.last_post_at ?? '') and (t.last_post_id ?? '') %}
+{% set topic_href = core_url('topic/' ~ topic_url_path(t)) %}
+{% set last_href = topic_href ~ (goto_last ? '#post-' ~ t.last_post_id : '') %}
+{% set lastAt = t.last_post_at ?? t.created_at %}
+{% set row_unread = user and (t.is_unread ?? false) %}
+{% set has_reply = t.viewer_has_replied ?? false %}
+<article class="f14-tcard{{ is_sticky ? ' f14-tcard--sticky' : '' }}{{ row_unread ? ' f14-tcard--unread' : '' }}">
+  {% if bulk|default(false) %}<input type="checkbox" class="mfbb-bulk-cb f14-tcard__chk" value="{{ t.id }}" aria-label="{{ (t.title ?? '')|e('html_attr') }}">{% endif %}
+  {% if user %}
+  <span class="mfbb-topic-read-frame mfbb-topic-read-frame--sm f14-ticon {{ row_unread ? 'f14-ticon--new' : 'f14-ticon--old' }}" title="{{ (row_unread ? core__('forum.topic_read_state_unread') : core__('forum.topic_read_state_read'))|e('html_attr') }}{{ has_reply ? ' · ' ~ core__('forum.topic_viewer_replied_badge') : '' }}" role="img" aria-label="{{ (row_unread ? core__('forum.topic_read_state_unread') : core__('forum.topic_read_state_read'))|e('html_attr') }}">
+    <i class="{{ row_unread ? 'fa-solid fa-comment' : 'fa-regular fa-comment' }}" aria-hidden="true"></i>
+    {% if has_reply %}<span class="mfbb-topic-replied-mark" title="{{ core__('forum.topic_viewer_replied_badge')|e('html_attr') }}"><i class="fa-solid fa-reply" aria-hidden="true"></i></span>{% endif %}
+  </span>
+  {% endif %}
+  <div class="f14-tcard__main">
+    <div class="f14-ttitle">
+      {% if t.prefix %}{% include 'partials/topic_prefix_badge.html.twig' with { prefix_name: t.prefix.name, prefix_css_class: t.prefix.css_class, prefix_badge_bg: t.prefix.badge_bg|default(''), prefix_badge_text: t.prefix.badge_text|default(''), prefix_icon_class: t.prefix.icon_class|default('') } only %}{% endif %}
+      {% if t.is_sticky ?? false %}<i class="fa-solid fa-thumbtack f14-flag f14-flag--sticky" aria-hidden="true"></i><span class="sr-only">{{ core__('thread.sticky') }}</span>{% endif %}
+      {% if t.is_locked ?? false %}<i class="fa-solid fa-lock f14-flag f14-flag--lock" aria-hidden="true"></i><span class="sr-only">{{ core__('thread.locked') }}</span>{% endif %}
+      {% if (t.has_poll ?? t.poll_id ?? false) %}<i class="fa-solid fa-chart-bar f14-flag f14-flag--poll" aria-hidden="true"></i>{% endif %}
+      {% if (t.is_private ?? 0) == 1 %}<i class="fa-solid fa-eye-slash f14-flag" aria-hidden="true"></i><span class="sr-only">{{ core__('topic.private_topic') }}</span>{% endif %}
+      <a href="{{ topic_href }}" class="f14-ttitle__link">{{ core_e(t.title ?? '') }}</a>
+      {% if (t.status ?? '') == 'scheduled' and (t.scheduled_remaining_text ?? '') != '' %}<span class="f14-sched">{{ core__('topic.scheduled_badge') }} {{ t.scheduled_remaining_text }}</span>{% endif %}
+    </div>
+    <div class="f14-tmeta">{{ core_e(authorName) }}, {{ core_e(t.created_at ?? '') }}</div>
+    <div class="f14-tcard__stats">
+      <span>{{ core__('forum.topic_list_th_replies') }}: <b>{{ (t.reply_count ?? 0)|number_format(0, ',', '.') }}</b></span>
+      <span>{{ core__('forum.topic_list_th_views') }}: <b>{{ (t.view_count ?? 0)|number_format(0, ',', '.') }}</b></span>
+      {% if goto_last %}<a href="{{ core_e(last_href) }}">{{ core__('forum.topic_list_th_last_reply') }}: {{ lastAt ? lastAt|date('d-m-Y H:i') : '—' }} · {{ core_e(lastName) }}</a>{% else %}<span>{{ core__('forum.no_messages_yet') }}</span>{% endif %}
+    </div>
+  </div>
+</article>
